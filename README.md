@@ -1,3 +1,18 @@
+# SB3-Contrib — GRPO Fork
+
+> About this fork: This repository is a fork of [Stable-Baselines3 Contrib](https://github.com/Stable-Baselines-Team/stable-baselines3-contrib) adding an implementation of Group Relative Policy Optimization (GRPO) ([DeepSeekMath](https://arxiv.org/abs/2402.03300)). All other code and documentation belong to the Stable-Baselines3 project (original README below).
+
+### Contributions (`contrib-grpo` branch)
+
+- **GRPO algorithm** ([`sb3_contrib/grpo/grpo.py`](sb3_contrib/grpo/grpo.py)): Critic-free, group-based policy optimization supporting process and outcome supervision, KL divergence regularization with a periodically updated reference policy, and discrete action spaces.
+- **Actor-only policies** ([`sb3_contrib/grpo/policies.py`](sb3_contrib/grpo/policies.py)): `ActorPolicy` (MLP) and `ActorCnnPolicy` (CNN), adapted from SB3's `ActorCriticPolicy` without a critic head.
+- **Group rollout buffers** ([`sb3_contrib/common/buffers.py`](sb3_contrib/common/buffers.py)): `BaseGroupBuffer`, `ProcessGroupBuffer`, `DeepSeekProcessGroupBuffer`, and `DeepSeekOutcomeGroupBuffer`.
+- **Evaluation callback** ([`sb3_contrib/common/callbacks.py`](sb3_contrib/common/callbacks.py)): `UpdatesEvalCallback`, extending SB3's `EvalCallback` to track evaluations by policy update count in addition to timesteps.
+
+*Benchmarking/evaluation scripts (`rliable`), hyperparameter configs, and an RLOO implementation are available on the `dev` branch.*
+
+---
+
 <img src="docs/\_static/img/logo.png" align="right" width="40%"/>
 
 [![CI](https://github.com/Stable-Baselines-Team/stable-baselines3-contrib/workflows/CI/badge.svg)](https://github.com/Stable-Baselines-Team/stable-baselines3-contrib/actions) [![codestyle](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
